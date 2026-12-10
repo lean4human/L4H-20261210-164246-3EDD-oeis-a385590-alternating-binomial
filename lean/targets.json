@@ -24,6 +24,30 @@
           "value": "该恒等式给出斐波那契三角形每一行的交错二项式和，其中只有前两行的和非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two rows require −1 and 1, and row 3 starts the zero branch. In the first row i = 2, allowing the Fibonacci factor F₀.",
+        "correspondence": {
+          "conclusion": "The integer sum with sign (−1)^k and weight binomial(n−1,k−1) equals (−1)^n for n = 1, 2 and zero for n ≥ 3.",
+          "correspondence": "The frozen target uses the source index range and every factor of the summand. The fixed row_index_spec gives the interval for Nat.greatestFib, and both conditional branches match the source.",
+          "definitions": "A000045 gives the Fibonacci sequence, and the A385590 description gives the unique interval index and full triangle expression. The Lean target uses Nat.fib and Nat.greatestFib.",
+          "hypotheses": "The row number is any positive integer, the interval index is fixed by that row and the column runs from 1 through n. Lean uses 1 ≤ n and Finset.Icc 1 n.",
+          "reviewer": "site-review-Nj9Hr_lQq8Dz4t7pWmrBYQ49_0u0G3nuQeuLjOvjHQg",
+          "scope": "The target covers the full FORMULA conjecture. COMMENTS records the independent conjecture that the triangle yields a permutation.",
+          "source_statement": "OEIS A385590 FORMULA states the alternating binomial sum with prescribed values for rows below 3 and above 2. The README specifies the domain of positive integer rows."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring file supplies row_index_spec for the mathematical correspondence and alternating_binomial_sum for the proof citation.",
+        "domains": "Positive row and column indices are natural numbers in Lean. Fibonacci numbers and binomial coefficients are natural, with the triangle and signed sum evaluated in ℤ.",
+        "evidence": {
+          "audit_sha256": "7a511c323ccfc63971cc907341fb9670a5773f499a29cbe2dfc4a4db01767eba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b8a9db5533fb52dc3255b479abd7128b090661076896ee670593117afa59271"
+        },
+        "nonvacuity": "Both branches have positive rows, every positive row has a nonempty column set and its Fibonacci interval determines a unique index.",
+        "preparer": "site-publication-ec5514726634143671dbcc83a6b4af5fcd983bf6",
+        "reviewer": "site-review-Nj9Hr_lQq8Dz4t7pWmrBYQ49_0u0G3nuQeuLjOvjHQg",
+        "source_sha256": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c",
+        "target_digest": "0e665bb296089fdb61ac6f064f55ad43882a5fc3c9aab956e0c5cf685c14baf2"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "ec5514726634143671dbcc83a6b4af5fcd983bf6",
         "sha256": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e665bb296089fdb61ac6f064f55ad43882a5fc3c9aab956e0c5cf685c14baf2"
     }
   }
