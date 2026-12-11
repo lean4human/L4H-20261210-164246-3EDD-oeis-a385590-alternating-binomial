@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rows 1 and 2 satisfy the antecedent. Row 3 is the first row to take the zero branch.",
+      "clause": "positive-rows",
+      "conclusion": "Each admitted n must satisfy the entire equality with its corresponding right-hand branch.",
+      "definitions": "The row number n fixes the Fibonacci interval and is shared by its weights and triangle entries.",
+      "dependencies": "The binder and inequality use the natural number type and its ordinary order.",
+      "hypotheses": "The sole antecedent 1 ≤ n captures the positive row convention of OFFSET and EXAMPLE.",
+      "nonvacuity": "The row domain contains 1 and all larger integers, independently of whether the equality holds.",
+      "quantifiers": "The universal binder ranges over natural n and the antecedent restricts it to every positive integer row.",
+      "scope_and_credit": "This is the full row domain of the FORMULA conjecture posed by Werner Schulte in A385590.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row uses i = 2 and may therefore refer to the initial value F₀ through i−2.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "Every Fibonacci value used in the frozen triangle is taken from this sequence at the displayed index.",
+      "definitions": "Nat.fib has initial values zero and one and gives the next term as the sum of the preceding two.",
+      "dependencies": "The source description identifies A000045 and gives the recurrence in its link title. Lean imports Mathlib for Nat.fib.",
+      "hypotheses": "The seeds and recurrence fix the sequence used by the target, which invokes Nat.fib directly.",
+      "nonvacuity": "The canonical sequence has values at all natural indices, including both of the initial indices.",
+      "quantifiers": "The recurrence covers every nonnegative index j, the same index domain as Mathlib Nat.fib.",
+      "scope_and_credit": "A000045 supplies the Fibonacci sequence used by Schulte in the description of A385590.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row selects i = 2. Reaching the next Fibonacci number moves the row to the next interval.",
+      "clause": "interval-index",
+      "conclusion": "The resulting index satisfies F_i ≤ n < F_{i+1}, matching the manuscript’s interval.",
+      "definitions": "Nat.greatestFib n is the greatest Fibonacci index whose value is at most n.",
+      "dependencies": "Lean uses Mathlib Nat.greatestFib. The fixed TrureTuring row_index_spec gives both bounds and uniqueness.",
+      "hypotheses": "The hypothesis 1 ≤ n gives i ≥ 2 by the fixed row_index_spec and validates i−1 and i−2.",
+      "nonvacuity": "The fixed row_index_spec gives an admissible index for every positive row and identifies every candidate with it.",
+      "quantifiers": "The manuscript chooses a unique i for every positive n. The Lean let binding computes it from n.",
+      "scope_and_credit": "The description of A385590 identifies the inverse as A130233. TrureTuring gives the Lean correspondence lemma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the last term vanishes. The closed interval includes k = n, and the first row uses i−2 = 0.",
+      "clause": "triangle-and-columns",
+      "conclusion": "The returned integer agrees with the triangle formula, including the factors n−F_i and k−1 and the two Fibonacci subscripts.",
+      "definitions": "The code squares F_{i−1}, adds one, subtracts the remainder of i−1 modulo two and adds the two specified products.",
+      "dependencies": "Mathlib supplies Nat.fib and the natural remainder. The resulting quantities enter the integer triangle arithmetic.",
+      "hypotheses": "The target restricts n by 1 ≤ n and visits columns through Icc 1 n. The interval lemma validates the Fibonacci indices.",
+      "nonvacuity": "Each positive row has at least column 1, and the formula defines an entry at every included column.",
+      "quantifiers": "The manuscript defines an entry for every positive row and each column from 1 through n.",
+      "scope_and_credit": "Schulte’s description gives the entries, EXAMPLE gives their column range and PROG confirms the modulo grouping.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 1 the coefficient uses indices zero and zero and the integer sign is negative.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The sum, equality and both prescribed right-hand values are evaluated in ℤ as in the frozen manuscript.",
+      "definitions": "The triangle codomain and the sign base are ℤ, and the natural binomial coefficient is cast to ℤ.",
+      "dependencies": "Mathlib supplies natural binomial coefficients and the cast to ℤ used before summation.",
+      "hypotheses": "The bounds n ≥ 1 and k ≥ 1 make the natural subtractions in the binomial indices ordinary index shifts.",
+      "nonvacuity": "Each column of every admitted row has a defined coefficient and triangle entry, hence a defined signed term.",
+      "quantifiers": "Each admissible pair n and k determines an integer triangle entry and an integer summand.",
+      "scope_and_credit": "Integer arithmetic realizes the signed interpretation of powers of −1 in Schulte’s FORMULA identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column has a negative sign and lower index zero. The final column has equal binomial indices.",
+      "clause": "alternating-weight",
+      "conclusion": "The left side has the source exponent k, both shifted binomial indices and the source triangle entry.",
+      "definitions": "Icc 1 n supplies the columns. The product uses (−1)^k, binomial(n−1,k−1) and the entry T(n,k).",
+      "dependencies": "The sum uses Finset.Icc, Nat.choose, and the integer triangle defined earlier in the frozen Lean file.",
+      "hypotheses": "The lower bounds validate both shifted binomial indices. The column upper bound ensures k−1 ≤ n−1.",
+      "nonvacuity": "Each positive row has n summands. In particular the first row has one summand.",
+      "quantifiers": "For each positive n the sum binds k over the entire closed interval from 1 through n.",
+      "scope_and_credit": "The signed weighted sum is the left side of the FORMULA conjecture recorded under Werner Schulte’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target requires −1, +1 and 0 at rows 1, 2 and 3 respectively, in line with the OEIS cutoff.",
+      "clause": "piecewise-value",
+      "conclusion": "The equality prescribes (−1)^n in ℤ on the first branch and integer zero on the second.",
+      "definitions": "Lean tests n < 3, whose complement on integers is n ≥ 3 and matches OEIS n > 2.",
+      "dependencies": "The test compares natural numbers and each branch has the integer codomain of the sum.",
+      "hypotheses": "The positive row hypothesis leaves precisely rows 1 and 2 in the first case.",
+      "nonvacuity": "Both branches contain admissible rows. The zero branch includes every positive row starting at three.",
+      "quantifiers": "Both cases apply to the same universally quantified positive row n, with the value selected by n.",
+      "scope_and_credit": "Werner Schulte posed both cases in FORMULA and the fixed TrureTuring declaration proves the complete equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b8a9db5533fb52dc3255b479abd7128b090661076896ee670593117afa59271",
+  "repository": "lean4human/L4H-20261210-164246-3EDD-oeis-a385590-alternating-binomial",
+  "reviewer_operation": "site-review-Nj9Hr_lQq8Dz4t7pWmrBYQ49_0u0G3nuQeuLjOvjHQg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover positive rows, the Fibonacci initial values and recurrence, the unique index with its half-open boundaries, the complete triangle formula and column range, signed integer arithmetic, the weighted sum and both prescribed values. The description, OFFSET, FORMULA, EXAMPLE, PROG and AUTHOR locate these definitions, the requested equality and its credit in the source. COMMENTS poses the independent permutation conjecture.",
+  "source_digest": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c",
+  "target_id": "proposition"
+}

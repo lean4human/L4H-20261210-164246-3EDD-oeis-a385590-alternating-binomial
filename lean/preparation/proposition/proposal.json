@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every integer $n\\ge 1$,",
+      "id": "positive-rows",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(F_j)_{j\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $i>1$ be the unique integer satisfying $F_i\\le n<F_{i+1}$.",
+      "id": "interval-index",
+      "lean_fragment": "let i := Nat.greatestFib n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $1\\le k\\le n$, define the integer-valued triangle by\n\n$$\nT(n,k)=F_{i-1}^{\\,2}+1-\\bigl((i-1)\\bmod 2\\bigr)+(n-F_i)F_{i-2}+(k-1)F_{i-1}.\n$$",
+      "id": "triangle-and-columns",
+      "lean_fragment": "def oeisA385590Triangle (n k : ℕ) : ℤ :=\n  let i := Nat.greatestFib n\n  (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n    ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n    ((k : ℤ) - 1) * Nat.fib (i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All terms of the sum are taken in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "(-1 : ℤ) ^ k * ((n - 1).choose (k - 1) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{n}(-1)^k\\binom{n-1}{k-1}T(n,k)=",
+      "id": "alternating-weight",
+      "lean_fragment": "(∑ k ∈ Icc 1 n, (-1 : ℤ) ^ k * ((n - 1).choose (k - 1) : ℤ) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{cases}\n(-1)^n & \\text{if }n<3,\\\\\n0 & \\text{if }n\\ge 3.\n\\end{cases}",
+      "id": "piecewise-value",
+      "lean_fragment": "if n < 3 then (-1 : ℤ) ^ n else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec5514726634143671dbcc83a6b4af5fcd983bf6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target captures one integer equality for every positive row, including the two exceptional rows. The fixed TrureTuring declaration supplies the proof of this equality.",
+      "credit": "Werner Schulte is credited for the conjecture in OEIS A385590, dated 3 July 2025. TrureTuring supplies the Lean proof in alternating_binomial_sum at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "The alternating binomial weight measures cancellation across a row whose entries are determined by a Fibonacci interval. The identity specifies exactly which rows give nonzero values.",
+      "statement": "Prove or disprove that for every integer $n\\ge 1$,\n\n$$\n\\sum_{k=1}^{n}(-1)^k\\binom{n-1}{k-1}T(n,k)=\n\\begin{cases}\n(-1)^n & \\text{if }n<3,\\\\\n0 & \\text{if }n\\ge 3.\n\\end{cases}\n$$",
+      "title": "Schulte’s OEIS A385590 conjecture on the alternating binomial sum of the Fibonacci triangle"
+    },
+    "zh": {
+      "contribution": "冻结目标在整数中表达对所有正整数行的恒等式，并保留前两行的特殊值。TrureTuring 的固定声明给出这个目标的形式化证明。",
+      "credit": "猜想见 Werner Schulte 署名、日期为 2025 年 7 月 3 日的 OEIS A385590。Lean 证明由 TrureTuring 提供，固定提交为 5c944556f920f3b2806b458e82866ad0544e7b5b，声明为 alternating_binomial_sum。",
+      "motivation": "斐波那契区间确定一行的各项，交错二项式权重刻画这些项在求和时的抵消。恒等式给出每一行的确切和值。",
+      "statement": "证明或否证下列等式对每个整数 $n\\ge 1$ 都成立。\n\n$$\n\\sum_{k=1}^{n}(-1)^k\\binom{n-1}{k-1}T(n,k)=\n\\begin{cases}\n(-1)^n & n<3,\\\\\n0 & n\\ge 3.\n\\end{cases}\n$$",
+      "title": "Schulte 关于 OEIS A385590 斐波那契三角形交错二项式和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164246-3EDD-oeis-a385590-alternating-binomial",
+  "review_scope": {
+    "boundary_cases": "The first two rows require −1 and 1, and row 3 starts the zero branch. In the first row i = 2, allowing the Fibonacci factor F₀.",
+    "correspondence": {
+      "conclusion": "The integer sum with sign (−1)^k and weight binomial(n−1,k−1) equals (−1)^n for n = 1, 2 and zero for n ≥ 3.",
+      "correspondence": "The frozen target uses the source index range and every factor of the summand. The fixed row_index_spec gives the interval for Nat.greatestFib, and both conditional branches match the source.",
+      "definitions": "A000045 gives the Fibonacci sequence, and the A385590 description gives the unique interval index and full triangle expression. The Lean target uses Nat.fib and Nat.greatestFib.",
+      "hypotheses": "The row number is any positive integer, the interval index is fixed by that row and the column runs from 1 through n. Lean uses 1 ≤ n and Finset.Icc 1 n.",
+      "reviewer": "site-review-Nj9Hr_lQq8Dz4t7pWmrBYQ49_0u0G3nuQeuLjOvjHQg",
+      "scope": "The target covers the full FORMULA conjecture. COMMENTS records the independent conjecture that the triangle yields a permutation.",
+      "source_statement": "OEIS A385590 FORMULA states the alternating binomial sum with prescribed values for rows below 3 and above 2. The README specifies the domain of positive integer rows."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring file supplies row_index_spec for the mathematical correspondence and alternating_binomial_sum for the proof citation.",
+    "domains": "Positive row and column indices are natural numbers in Lean. Fibonacci numbers and binomial coefficients are natural, with the triangle and signed sum evaluated in ℤ.",
+    "nonvacuity": "Both branches have positive rows, every positive row has a nonempty column set and its Fibonacci interval determines a unique index.",
+    "preparer": "site-publication-ec5514726634143671dbcc83a6b4af5fcd983bf6",
+    "reviewer": "site-review-Nj9Hr_lQq8Dz4t7pWmrBYQ49_0u0G3nuQeuLjOvjHQg",
+    "source_sha256": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c",
+    "target_digest": "0e665bb296089fdb61ac6f064f55ad43882a5fc3c9aab956e0c5cf685c14baf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "A385590, FORMULA, the conjecture beginning “Conjecture: Sum_{k=1..n}”. The entry description defines the triangle, and EXAMPLE specifies its indices.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte posed the identity in OEIS A385590. The Trureturing team supplied the full Lean proof cited below.",
+    "revision": "ec5514726634143671dbcc83a6b4af5fcd983bf6",
+    "sha256": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c"
+  },
+  "source_digest": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c",
+  "sources": {
+    "README.md": {
+      "sha256": "8a61bc175264da49c00e17e113316d67b75ffc29c524643ef8ea9f4ac26cb75c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef oeisA385590Triangle (n k : ℕ) : ℤ :=\n  let i := Nat.greatestFib n\n  (Nat.fib (i - 1) : ℤ) ^ 2 + 1 - ((i - 1) % 2 : ℕ) +\n    ((n : ℤ) - Nat.fib i) * Nat.fib (i - 2) +\n    ((k : ℤ) - 1) * Nat.fib (i - 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∑ k ∈ Icc 1 n, (-1 : ℤ) ^ k * ((n - 1).choose (k - 1) : ℤ) *\n      oeisA385590Triangle n k) =\n      if n < 3 then (-1 : ℤ) ^ n else 0\n",
+    "state": "preparing",
+    "target_digest": "0e665bb296089fdb61ac6f064f55ad43882a5fc3c9aab956e0c5cf685c14baf2"
+  },
+  "target_id": "proposition"
+}
